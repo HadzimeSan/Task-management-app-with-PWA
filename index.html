@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Приложение для управления задачами с поддержкой оффлайн режима">
+    <meta name="theme-color" content="#6366f1">
+    <title>Task Manager PWA</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📋 Task Manager</h1>
+            <div class="header-controls">
+                <button id="install-btn" class="btn-icon" title="Установить приложение" style="display: none;">
+                    📱
+                </button>
+                <div class="status-indicator" id="status-indicator">
+                    <span class="status-dot offline" id="status-dot"></span>
+                    <span id="status-text">Оффлайн</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="task-input-section">
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    class="task-input" 
+                    placeholder="Добавить новую задачу..."
+                    autocomplete="off"
+                >
+                <button id="add-task-btn" class="btn btn-primary">Добавить</button>
+            </div>
+
+            <div class="filter-section">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="active">Активные</button>
+                <button class="filter-btn" data-filter="completed">Выполненные</button>
+            </div>
+
+            <div class="tasks-container">
+                <ul id="tasks-list" class="tasks-list"></ul>
+                <div id="empty-state" class="empty-state">
+                    <p>Нет задач. Добавьте новую задачу!</p>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-item">
+                    <span class="stat-label">Всего:</span>
+                    <span class="stat-value" id="total-tasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Активных:</span>
+                    <span class="stat-value" id="active-tasks">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Выполнено:</span>
+                    <span class="stat-value" id="completed-tasks">0</span>
+                </div>
+            </div>
+        </main>
+
+        <button id="enable-notifications" class="btn-notification" style="display: none;">
+            🔔 Включить уведомления
+        </button>
+    </div>
+
+    <div id="notification-permission-toast" class="toast" style="display: none;"></div>
+
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+    <script src="service-worker-registration.js"></script>
+</body>
+</html>
+
